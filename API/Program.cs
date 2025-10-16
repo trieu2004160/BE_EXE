@@ -23,6 +23,26 @@ builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddControllers();
 
+// Add CORS policy for frontend
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy =>
+        {
+            policy.WithOrigins(
+                "http://localhost:8080", 
+                "https://localhost:8080",  // Add HTTPS support
+                "http://localhost:8081", 
+                "https://localhost:8081",  // Add HTTPS support
+                "http://localhost:3000",
+                "https://localhost:3000"   // Add HTTPS support
+            )
+                  .AllowAnyHeader()
+                  .AllowAnyMethod()
+                  .AllowCredentials();
+        });
+});
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -96,6 +116,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Use CORS policy
+app.UseCors("AllowFrontend");
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,0 +1,14 @@
+# NOVA Backend Aliases
+# Add these to your ~/.bashrc or ~/.bash_profile
+
+# Quick backend startup from OfferingProjectService directory
+alias start-backend='dotnet run --project API/API.csproj'
+alias backend='dotnet run --project API/API.csproj'
+alias nova-backend='dotnet run --project API/API.csproj'
+
+# Quick navigation
+alias goto-backend='cd /c/dealine/truong/exe1/OfferingProjectService'
+alias goto-frontend='cd /c/dealine/truong/exe1/cung-ai-de-danh'
+
+# Combined commands
+alias start-nova-backend='cd /c/dealine/truong/exe1/OfferingProjectService && dotnet run --project API/API.csproj'
